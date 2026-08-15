@@ -1,0 +1,39 @@
+
+services:
+  backend1:
+    build:
+      context: ./sitio1
+      dockerfile: dockerfile
+    container_name: backend1
+    networks:
+      - red_balance
+
+  backend2:
+    build:
+      context: ./sitio2
+      dockerfile: dockerfile
+    container_name: backend2
+    networks:
+      - red_balance
+
+  backend3:
+    build:
+      context: ./sitio3
+      dockerfile: dockerfile
+    container_name: backend3
+    networks:
+      - red_balance
+
+  proxy:
+    build:
+      context: ./proxy
+      dockerfile: dockerfile
+    container_name: load_balancer
+    ports:
+      - "8080:80"
+    networks:
+      - red_balance
+
+networks:
+  red_balance:
+    driver: bridge
